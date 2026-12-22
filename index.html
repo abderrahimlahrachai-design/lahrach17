@@ -102,6 +102,12 @@
     @keyframes chUp{from{opacity:0;transform:translateY(70%) rotateX(-60deg);}to{opacity:1;transform:none;}}
     .cursor-glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.16),transparent 65%);pointer-events:none;z-index:1;transform:translate3d(-999px,-999px,0);display:none;}
     @media (pointer:fine){.cursor-glow{display:block;}}
+    .sic{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+    .follow a,.soc a{display:inline-flex;align-items:center;gap:.45rem;}
+    .follow a{padding:.4rem 1rem;background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.3);color:#d1fae5;}
+    .csoc a{width:54px;height:54px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(16,185,129,.35);background:rgba(16,185,129,.08);color:var(--emerald-glow);transition:transform .25s,background .25s,box-shadow .25s;}
+    .csoc a .sic{width:1.45rem;height:1.45rem;}
+    .csoc a:hover{transform:translateY(-3px) scale(1.06);background:rgba(16,185,129,.18);box-shadow:0 0 24px rgba(0,230,118,.35);}
     @media (prefers-reduced-motion:reduce){.ch{opacity:1!important;}.about-stage .enter{opacity:1!important;clip-path:none!important;}.cursor-glow{display:none!important;}}
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}.reveal{opacity:1;transform:none;}}
   </style>
@@ -112,6 +118,9 @@
     <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 6h4a3 3 0 0 1 3 3v0M7.5 18h4a3 3 0 0 0 3-3v0M14.5 12h2"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
     <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16.5h6"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
   </defs></svg>
 
@@ -130,7 +139,7 @@
     <section id="home" class="hero-bg relative pt-24 pb-6 flex flex-col items-center text-center overflow-hidden">
       <p class="text-sm text-gray-400">Automation Engineer &amp; Web Developer</p>
       <h1 class="mt-2 text-4xl sm:text-6xl font-black tracking-tight px-5">Hello, I'm <span class="text-emerald-glow">Abderrahim</span></h1>
-      <p id="follow" class="follow hidden mt-4 flex flex-wrap justify-center items-center gap-2 text-sm text-gray-400"><span>Follow</span></p>
+      <p id="follow" class="follow hidden mt-4 flex flex-wrap justify-center items-center gap-2 text-sm text-gray-400"><span class="mr-1">Follow me</span></p>
       <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>AUTOMATION • N8N • PWA • AI AGENTS • WHATSAPP • </span><span>AUTOMATION • N8N • PWA • AI AGENTS • WHATSAPP • </span></div></div>
       <div class="stage relative z-10 mt-6 w-[min(72vw,340px)]" data-stage>
         <i class="ping" aria-hidden="true"></i><i class="ping" style="animation-delay:-1.6s" aria-hidden="true"></i>
@@ -208,6 +217,7 @@
         <p class="mt-3 text-gray-400">Tell me about your next project.</p>
         <a id="phone-line" class="hidden mt-7 text-3xl sm:text-4xl font-extrabold tracking-wide hover:text-emerald-glow" dir="ltr"></a>
         <div id="links" class="mt-7 flex flex-wrap justify-center gap-3"></div>
+        <div id="csoc" class="csoc mt-6 flex flex-wrap justify-center gap-3" aria-label="Social media"></div>
       </div>
     </section>
   </main>
@@ -221,7 +231,7 @@
 
   <script>
     // Contact & social links. Moroccan numbers starting with 0 are converted automatically. Empty items are hidden.
-    var CONTACT = { phone: '0763-794699', email: '', instagram: '', youtube: '', tiktok: '', behance: '', linkedin: '', github: '' };
+    var CONTACT = { phone: '0763-794699', email: '', linkedin: 'https://www.linkedin.com/in/abdarrahim-lahrach-16b81a361', facebook: 'https://www.facebook.com/share/1A1C5CrmW9/', instagram: 'https://www.instagram.com/mr__lahrach', youtube: '', tiktok: '', behance: '', github: '' };
     // Edit these with your real jobs and dates. Leave `period` empty to hide it.
     var EXPERIENCE = [
       { role: 'Automation Engineer', place: 'Freelance', period: '', points: ['n8n workflows connecting WhatsApp, Google Sheets and payments.', 'AI agents that take orders and answer customers.', 'Follow-up campaigns that run without manual work.'] },
@@ -237,11 +247,14 @@
           + (x.period ? '<span class="tag">' + esc(x.period) + '</span>' : '') + '</div><ul>' + x.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></article>';
       }).join('');
 
-      var socials = [['instagram', 'Instagram'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['behance', 'Behance'], ['linkedin', 'LinkedIn'], ['github', 'GitHub']], any = false;
+      var socials = [['linkedin', 'LinkedIn', 'i-linkedin'], ['instagram', 'Instagram', 'i-instagram'], ['facebook', 'Facebook', 'i-facebook'], ['youtube', 'YouTube', ''], ['tiktok', 'TikTok', ''], ['behance', 'Behance', ''], ['github', 'GitHub', '']], any = false;
       socials.forEach(function (s) {
         if (!CONTACT[s[0]]) return; any = true;
-        ['#follow', '#soc'].forEach(function (sel) {
-          var a = document.createElement('a'); a.href = CONTACT[s[0]]; a.textContent = s[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; $(sel).appendChild(a);
+        ['#follow', '#soc', '#csoc'].forEach(function (sel) {
+          var a = document.createElement('a'); a.href = CONTACT[s[0]]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', s[1]);
+          a.innerHTML = (s[2] ? '<svg class="sic" aria-hidden="true"><use href="#' + s[2] + '"/></svg>' : '') + (sel === '#csoc' ? '' : '<span>' + s[1] + '</span>');
+          if (sel === '#csoc' && !s[2]) a.textContent = s[1];
+          $(sel).appendChild(a);
         });
       });
       if (any) $('#follow').classList.remove('hidden');
